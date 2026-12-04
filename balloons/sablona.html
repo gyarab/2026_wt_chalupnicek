@@ -131,16 +131,33 @@
         console.log('Balloons: JavaScript běží!');
 
         // ===== 1) PRVKY ZE STRÁNKY =====
-
-
+        const plocha = document.getElementById('plocha')
+        const formular = document.getElementById('nastaveni')
         // ===== 2) STAV HRY =====
 
 
         // ===== 3) FUNKCE =====
+        function nahodne(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
 
+        function vytvorBalonek() {
+            const balonek = document.createElement('button')
+            balonek.classList.add('balonek')
+            balonek.style.left = nahodne(10,90) + '%'
+            balonek.style.top = nahodne(15,85) + '%'
+            balonek.style.backgroundColor = `hsl(${nahodne(0, 359)} 80% 55%)`
+            plocha.appendChild(balonek)
+        }
+
+        function startBtn() {
+            for (let i=0; i<10; i++) {
+                vytvorBalonek()
+            }
+        }
 
         // ===== 4) UDÁLOSTI (klik, odeslání formuláře) =====
-
+        formular.addEventListener('submit', startBtn)
 
     </script>
 
