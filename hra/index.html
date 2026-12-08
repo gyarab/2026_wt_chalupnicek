@@ -39,5 +39,19 @@
         
     </div>
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+    <script>
+        // najdu všechny karty na stránce
+        const karty = document.querySelectorAll('.card');
+
+        // každé kartě přidám reakci na kliknutí
+        for (const karta of karty) {
+            karta.addEventListener('click', function () {
+                // vzhled měním přes třídu (classList), ne přes karta.style
+                karta.classList.toggle('bg-primary');
+                console.log('klik na kartu:', karta.textContent.trim());
+            });
+        }
+    </script>
 </body>
 </html>
